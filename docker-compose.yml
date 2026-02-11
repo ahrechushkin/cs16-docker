@@ -1,0 +1,18 @@
+services:
+  cs16:
+    build: .
+    image: cs16-docker:latest
+    container_name: cs16
+    restart: unless-stopped
+    ports:
+      - "26900:26900/udp"
+      - "27015:27015/udp"
+      - "27015:27015/tcp"
+      - "27020:27020/udp"
+    environment:
+      SERVER_NAME: "CS 1.6 Dedicated"
+      MAXPLAYERS: "20"
+      START_MAP: "de_dust2"
+      RCON_PASSWORD: "changeme"
+      SV_LAN: "1"
+      NOMASTERS: "-nomasters"
